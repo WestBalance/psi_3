@@ -19,9 +19,14 @@ modern type hints and test tooling provide a stable base.
 
 ## Decision: Decimal for money
 
-**Decision**: Parse amounts and rates as Decimal; round to display precision only.
+**Decision**: Parse amounts and rates directly from strings as Decimal with a 50-significant-digit context;
+round to display precision only.
 
 **Rationale**: Decimal avoids binary floating-point artefacts and preserves deterministic calculations.
+Use a 50-significant-digit internal Decimal context for normalized rates and cross-currency division.
+Never convert through float.
+Keep normalized rates unrounded, limit accepted amounts to 0.01-999999999.99 with at most
+2 fractional digits, and apply ROUND_HALF_UP only to the final two-decimal display.
 
 **Alternatives considered**: float was rejected due to rounding and comparison risks.
 
@@ -59,6 +64,17 @@ partially written working data.
 **Rationale**: The UI remains responsive and thread ownership stays explicit.
 
 **Alternatives considered**: Synchronous requests were rejected because they block the GUI.
+
+## Decision: bounded BNM network budget
+
+**Decision**: Use connection timeout 3 seconds, read timeout 5 seconds and an overall
+operation budget of 30 seconds. Search a maximum of 14 previous calendar days only for
+`NoPublishedRates` outcomes. A `NetworkError` skips fallback-day requests and offers cache.
+
+**Rationale**: The limits prevent hangs, avoid meaningless repeated requests and preserve UI responsiveness.
+
+**Alternatives considered**: Longer retries or date-by-date requests after transport failure
+were rejected because they do not improve the availability of the official source and increase latency.
 
 ## Decision: mutation testing via WSL2 when needed
 

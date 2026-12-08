@@ -1,12 +1,13 @@
 <!--
 Sync Impact Report:
-- Version change: template -> 1.0.0
+- Version change: 1.0.0 -> 1.0.0
 - Modified principles: none (initial constitution from the resolved template)
 - Added sections: I-IX. Architecture and Code Quality; II. Commercial-Grade UI; III. Reliability;
   IV. Monetary Precision; V. Mandatory Testing; VI. Quality Gates; VII. Spec-Driven Development;
   VIII. Version Control; IX. Required Documentation; Additional Constraints; Development Workflow
 - Removed sections: placeholder sections and principles from the template
-- Follow-up TODOs: TODO(RATIFICATION_DATE): установить дату первоначального принятия конституции
+- Follow-up TODOs: none
+- Ratification date resolved from Git history: 2026-12-09
 -->
 
 # CurrencyFlow Constitution
@@ -103,4 +104,4 @@ Sync Impact Report и списка затронутых принципов.
 или тестовой инфраструктуры. Нарушение любого обязательного principle или quality gate ДОЛЖНО быть заблокировано
 до устранения или явно задокументировано как утверждённое исключение в отчёте.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date is not recorded | **Last Amended**: 2026-12-09
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09

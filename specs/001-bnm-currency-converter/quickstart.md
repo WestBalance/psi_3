@@ -79,11 +79,26 @@ Record the mutation result and surviving mutations in `REPORT.md`.
 ## Offline validation scenarios
 
 1. Run conversion with fixture rates for EUR, USD and MDL.
+   - Check minimum and maximum amounts, at most 2 fractional digits and ROUND_HALF_UP ties.
+   - Check same-currency conversion returns the original amount for calculation purposes.
+   - Verify 50-significant-digit Decimal context and string-only Decimal construction.
+   - Verify no intermediate rounding is applied to normalized rates or conversion steps.
 2. Run direct, reverse and cross-currency calculations.
 3. Run invalid amount parameter sets.
 4. Run malformed XML, empty XML and missing currency fixtures.
 5. Run network timeout and transport failure fixtures.
 6. Restore a valid cache and corrupt cache fixtures.
 7. Run previous-calendar-day fallback fixtures.
+   - Verify the stop point after 14 previous calendar days and the 30-second operation budget.
+   - Verify network errors offer cache without running the 14-day fallback.
 8. Run pytest-qt UI flows at regular and reduced window sizes.
 9. Capture Ruff, coverage and mutation results after the final implementation branch.
+
+## Measurable acceptance checks
+
+- **SC-004**: With mocked network unavailability, run 20 pytest-qt refresh repetitions.
+  Record wall-clock time to network-state feedback and GUI event-loop responsiveness.
+  The state must appear within 30 seconds and the GUI violation rate must not exceed 5%.
+- **SC-008**: Run 20 repeated fixture-based pytest-qt primary-conversion scenarios.
+  Success means correct result on the first attempt without repeat input.
+  The pass rate must be at least 95%; retain the test log as evidence.

@@ -8,7 +8,9 @@ The date is a calendar date in BNM request format.
 
 ## Request behavior
 
-- Every request has a finite network timeout.
+- The connection timeout is 3 seconds and the response read timeout is 5 seconds.
+- The complete rates operation has a 30-second total time budget.
+- Network errors must offer cache use and must not trigger requests for every previous date.
 - UI-triggered refresh is allowed only once until the active worker completes.
 - A successful HTTP status and non-empty body are separate requirements.
 
@@ -37,8 +39,14 @@ applied only at the final result.
 
 ```text
 exact_result = amount * source_rate / target_rate
-display_result = round-half-up(exact_result, 2 decimal places)
+display_result = ROUND_HALF_UP(exact_result, 2 decimal places)
 ```
+
+The internal Decimal context is 50 significant digits. Values are constructed directly from strings,
+never through float. Normalization and conversion do not perform intermediate fixed-place rounding.
+The accepted amount is a Decimal in `[0.01, 999999999.99]` with at most 2 fractional digits.
+Scientific notation, Infinity, NaN, negative values and zero are invalid. When source and target
+currencies are identical, the source amount is returned without cross-currency multiplication.
 
 The exact rounding mode must remain consistently unit-tested.
 
@@ -54,6 +62,7 @@ The exact rounding mode must remain consistently unit-tested.
 
 ## Fallback contract
 
-Search earlier calendar dates sequentially. Stop on the first valid complete publication.
-The fallback limit is bounded and must be reported if reached. The result must include
+Search earlier calendar dates sequentially for at most 14 previous calendar days.
+Continue only when the requested date has no valid published course. Stop on the first valid complete publication.
+The fallback limit and the 30-second operation budget must be enforced and reported if reached. The result must include
 the actual publication date and the fact that it is not current.

@@ -39,7 +39,7 @@ Represents one complete valid rates result.
 
 | Field | Meaning | Validation |
 |-------|---------|------------|
-| amount | Entered decimal amount | Positive, finite |
+| amount | Entered decimal amount | Decimal, 0.01-999999999.99 inclusive, max 2 fractional digits, finite |
 | source_code | Source currency | Existing code |
 | target_code | Target currency | Existing code |
 
@@ -47,10 +47,10 @@ Represents one complete valid rates result.
 
 | Field | Meaning | Validation |
 |-------|---------|------------|
-| exact_amount | Unrounded exact Decimal result | Finite |
-| display_amount | Two-decimal display value | Valid money rounding |
-| source_rate | Source normalized rate | Positive |
-| target_rate | Target normalized rate | Positive |
+| exact_amount | Unrounded exact Decimal result | Finite, Decimal context 50 significant digits |
+| display_amount | Two-decimal display value | ROUND_HALF_UP at display time only |
+| source_rate | Source normalized rate | Positive, Decimal from string, no intermediate rounding |
+| target_rate | Target normalized rate | Positive, Decimal from string, no intermediate rounding |
 | publication_date | Snapshot publication date | Valid date |
 | is_current | Snapshot freshness | Boolean |
 
