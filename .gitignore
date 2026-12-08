@@ -1,0 +1,16 @@
+@'
+
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mutmut-cache
+mutants/
+.coverage
+htmlcov/
+build/
+dist/
+.env
+'@ | Add-Content .gitignore

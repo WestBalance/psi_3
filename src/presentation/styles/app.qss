@@ -1,0 +1,452 @@
+/* CurrencyFlow Centralized Stylesheet (Token-Substituted) */
+
+QWidget {
+    font-family: ${font_ui};
+    color: ${text_primary};
+    background-color: transparent;
+}
+
+QMainWindow, QWidget#MainCanvas {
+    background-color: ${bg_canvas};
+}
+
+QScrollArea#MainScrollArea, QWidget#ScrollViewport {
+    background-color: ${bg_canvas};
+    border: none;
+}
+
+/* Header */
+QLabel#BrandTitle {
+    font-size: ${font_xl};
+    font-weight: 700;
+    color: ${text_primary};
+    letter-spacing: -0.3px;
+}
+
+QLabel#BrandSubtitle {
+    font-size: ${font_sm};
+    font-weight: 500;
+    color: ${text_secondary};
+}
+
+/* Cards */
+QFrame#SourceCard, QFrame#TargetCard {
+    background-color: ${card_bg};
+    border: 1px solid ${card_border};
+    border-radius: ${card_radius};
+}
+
+QFrame#TargetCard {
+    border: 1px solid #2B3B52;
+}
+
+QFrame#RateSummaryCard {
+    background-color: ${bg_surface_recessed};
+    border: 1px solid ${border_subtle};
+    border-radius: ${card_radius};
+}
+
+QLabel#SectionLabel {
+    font-size: ${font_sm};
+    font-weight: 600;
+    color: ${text_secondary};
+}
+
+QLabel#CurrencySubtitle {
+    font-size: ${font_sm};
+    color: ${text_secondary};
+}
+
+QLabel#InlineErrorLabel {
+    font-size: ${font_sm};
+    font-weight: 500;
+    color: ${status_error_fg};
+    padding-top: 2px;
+}
+
+/* Money Input & Result Display */
+QLineEdit#AmountInput {
+    font-family: ${font_numeric};
+    font-size: ${font_amount};
+    font-weight: 700;
+    color: ${text_primary};
+    background-color: ${input_bg};
+    border: 1px solid ${input_border};
+    border-radius: ${input_radius};
+    padding: 8px 12px;
+    selection-background-color: ${accent_tint};
+    selection-color: ${text_accent};
+}
+
+QLineEdit#AmountInput:hover {
+    border: 1px solid ${input_border_hover};
+}
+
+QLineEdit#AmountInput:focus {
+    border: 1.5px solid ${input_border_focus};
+    background-color: #131B28;
+}
+
+QLineEdit#AmountInput[invalid="true"] {
+    border: 1.5px solid ${input_border_error};
+    background-color: #1C1720;
+}
+
+QLineEdit#AmountInput:disabled {
+    color: ${text_muted};
+    background-color: ${bg_surface_elevated};
+}
+
+QFrame#ResultDisplayFrame {
+    background-color: ${input_bg};
+    border: 1px solid ${border_subtle};
+    border-radius: ${input_radius};
+}
+
+QFrame#ResultDisplayFrame[hasResult="true"] {
+    border: 1px solid #2A434D;
+    background-color: #131C2A;
+}
+
+QLabel#ResultValueLabel {
+    font-family: ${font_numeric};
+    font-size: ${font_result};
+    font-weight: 700;
+    color: ${text_primary};
+    padding: 6px 4px 6px 10px;
+}
+
+QLabel#ResultValueLabel[placeholder="true"] {
+    color: ${text_muted};
+}
+
+QLabel#ResultCurrencyBadge {
+    font-size: ${font_sm};
+    font-weight: 600;
+    color: ${text_accent};
+    background-color: ${accent_tint};
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+
+/* Currency Selector Button */
+QPushButton#CurrencySelectorButton {
+    background-color: ${bg_surface_elevated};
+    border: 1px solid ${border_subtle};
+    border-radius: ${input_radius};
+    padding: 0px;
+    text-align: left;
+    color: ${text_primary};
+    font-size: ${font_md};
+    font-weight: 600;
+}
+
+QPushButton#CurrencySelectorButton:hover {
+    background-color: ${bg_surface_hover};
+    border: 1px solid ${border_strong};
+}
+
+QPushButton#CurrencySelectorButton:pressed {
+    background-color: ${bg_surface_recessed};
+}
+
+QPushButton#CurrencySelectorButton:focus {
+    border: 1.5px solid ${border_focus};
+}
+
+QPushButton#CurrencySelectorButton:disabled {
+    background-color: ${bg_surface_recessed};
+    color: ${text_muted};
+    border: 1px solid ${border_subtle};
+}
+
+/* Currency Selector Popup */
+QFrame#CurrencyPopup {
+    background-color: ${bg_surface};
+    border: 1px solid ${border_strong};
+    border-radius: ${radius_lg};
+}
+
+QLineEdit#CurrencySearchInput {
+    background-color: ${input_bg};
+    border: 1px solid ${border_subtle};
+    border-radius: ${radius_sm};
+    padding: 8px 10px;
+    font-size: ${font_base};
+    color: ${text_primary};
+}
+
+QLineEdit#CurrencySearchInput:focus {
+    border: 1.5px solid ${border_focus};
+}
+
+QListWidget#CurrencyList {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+QListWidget#CurrencyList::item {
+    border-radius: ${radius_sm};
+    padding: 0px;
+    margin: 2px 0px;
+    color: ${text_primary};
+}
+
+QListWidget#CurrencyList::item:hover {
+    background-color: ${bg_surface_elevated};
+}
+
+QListWidget#CurrencyList::item:selected {
+    background-color: ${accent_tint};
+    color: ${text_accent};
+}
+
+QLabel#CurrencyEmptyLabel {
+    color: ${text_secondary};
+    font-size: ${font_base};
+    padding: 20px 12px;
+}
+
+/* Primary CTA Button */
+QPushButton#ConvertButton {
+    background-color: ${button_primary_bg};
+    color: ${button_primary_fg};
+    border: none;
+    border-radius: ${button_radius};
+    padding: 10px 22px;
+    font-size: ${font_base};
+    font-weight: 700;
+}
+
+QPushButton#ConvertButton:hover {
+    background-color: ${button_primary_hover};
+}
+
+QPushButton#ConvertButton:pressed {
+    background-color: ${button_primary_pressed};
+}
+
+QPushButton#ConvertButton:focus {
+    border: 2px solid #FFFFFF;
+}
+
+QPushButton#ConvertButton:disabled {
+    background-color: ${button_disabled_bg};
+    color: ${button_disabled_fg};
+}
+
+/* Secondary / Refresh / Ghost Buttons */
+QPushButton#RefreshButton {
+    background-color: ${bg_surface};
+    color: ${text_primary};
+    border: 1px solid ${border_subtle};
+    border-radius: ${radius_md};
+    padding: 7px 14px;
+    font-size: ${font_sm};
+    font-weight: 600;
+}
+
+QPushButton#RefreshButton:hover {
+    background-color: ${bg_surface_elevated};
+    border: 1px solid ${border_strong};
+}
+
+QPushButton#RefreshButton:pressed {
+    background-color: ${bg_surface_recessed};
+}
+
+QPushButton#RefreshButton:focus {
+    border: 1.5px solid ${border_focus};
+}
+
+QPushButton#RefreshButton:disabled {
+    color: ${text_muted};
+    background-color: ${bg_surface_recessed};
+}
+
+QPushButton#CopyResultButton, QPushButton#NotificationCloseButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: ${radius_sm};
+    padding: 6px;
+    color: ${text_secondary};
+}
+
+QPushButton#CopyResultButton:hover, QPushButton#NotificationCloseButton:hover {
+    background-color: ${bg_surface_elevated};
+    color: ${text_primary};
+}
+
+QPushButton#CopyResultButton:pressed, QPushButton#NotificationCloseButton:pressed {
+    background-color: ${bg_surface_hover};
+}
+
+QPushButton#CopyResultButton:focus {
+    border: 1.5px solid ${border_focus};
+}
+
+/* Swap Button */
+QPushButton#SwapButton {
+    background-color: ${bg_surface_elevated};
+    border: 1.5px solid ${border_strong};
+    border-radius: ${swap_radius};
+    color: ${text_accent};
+}
+
+QPushButton#SwapButton:hover {
+    background-color: ${accent_tint};
+    border: 1.5px solid ${accent_default};
+}
+
+QPushButton#SwapButton:pressed {
+    background-color: #163C42;
+}
+
+QPushButton#SwapButton:focus {
+    border: 2px solid ${border_focus};
+}
+
+QPushButton#SwapButton:disabled {
+    background-color: ${bg_surface_recessed};
+    border: 1px solid ${border_subtle};
+    color: ${text_muted};
+}
+
+/* Status Pills & Indicators */
+QFrame#FreshnessBadge {
+    border-radius: 10px;
+    padding: 0px;
+}
+
+QFrame#FreshnessBadge[state="current"] {
+    background-color: ${status_success_bg};
+    border: 1px solid ${status_success_border};
+}
+
+QFrame#FreshnessBadge[state="fallback"],
+QFrame#FreshnessBadge[state="cache"] {
+    background-color: ${status_warning_bg};
+    border: 1px solid ${status_warning_border};
+}
+
+QFrame#FreshnessBadge[state="error"] {
+    background-color: ${status_error_bg};
+    border: 1px solid ${status_error_border};
+}
+
+QFrame#FreshnessBadge[state="loading"] {
+    background-color: ${status_info_bg};
+    border: 1px solid ${status_info_border};
+}
+
+QFrame#FreshnessBadge[state="idle"] {
+    background-color: ${bg_surface};
+    border: 1px solid ${border_subtle};
+}
+
+QLabel#FreshnessBadgeLabel {
+    font-size: ${font_sm};
+    font-weight: 600;
+}
+
+QLabel#FreshnessBadgeLabel[state="current"] { color: ${status_success_fg}; }
+QLabel#FreshnessBadgeLabel[state="fallback"],
+QLabel#FreshnessBadgeLabel[state="cache"] { color: ${status_warning_fg}; }
+QLabel#FreshnessBadgeLabel[state="error"] { color: ${status_error_fg}; }
+QLabel#FreshnessBadgeLabel[state="loading"] { color: ${status_info_fg}; }
+QLabel#FreshnessBadgeLabel[state="idle"] { color: ${text_secondary}; }
+
+/* Notification Banner */
+QFrame#NotificationBanner {
+    border-radius: ${radius_md};
+}
+
+QFrame#NotificationBanner[severity="info"] {
+    background-color: ${status_info_bg};
+    border: 1px solid ${status_info_border};
+}
+
+QFrame#NotificationBanner[severity="warning"] {
+    background-color: ${status_warning_bg};
+    border: 1px solid ${status_warning_border};
+}
+
+QFrame#NotificationBanner[severity="error"] {
+    background-color: ${status_error_bg};
+    border: 1px solid ${status_error_border};
+}
+
+QFrame#NotificationBanner[severity="success"] {
+    background-color: ${status_success_bg};
+    border: 1px solid ${status_success_border};
+}
+
+QLabel#NotificationTitle {
+    font-size: ${font_base};
+    font-weight: 600;
+    color: ${text_primary};
+}
+
+QLabel#NotificationMessage {
+    font-size: ${font_sm};
+    color: ${text_secondary};
+}
+
+QPushButton#NotificationActionButton {
+    background-color: ${bg_surface_elevated};
+    color: ${text_accent};
+    border: 1px solid ${accent_default};
+    border-radius: ${radius_sm};
+    padding: 5px 12px;
+    font-size: ${font_sm};
+    font-weight: 600;
+}
+
+QPushButton#NotificationActionButton:hover {
+    background-color: ${accent_tint};
+}
+
+QPushButton#NotificationActionButton:focus {
+    border: 1.5px solid #FFFFFF;
+}
+
+/* Rate Metadata & Footer */
+QLabel#RateEquationLabel {
+    font-size: ${font_md};
+    font-weight: 600;
+    color: ${text_primary};
+}
+
+QLabel#RateMetaLabel {
+    font-size: ${font_sm};
+    color: ${text_secondary};
+}
+
+QLabel#FooterStatusLabel {
+    font-size: ${font_xs};
+    color: ${text_secondary};
+}
+
+/* Scrollbar */
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: ${border_strong};
+    border-radius: 4px;
+    min-height: 28px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: ${text_muted};
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+    height: 0px;
+}
