@@ -1,50 +1,107 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 -> 1.0.0
+- Modified principles: none (initial constitution from the resolved template)
+- Added sections: I-IX. Architecture and Code Quality; II. Commercial-Grade UI; III. Reliability;
+  IV. Monetary Precision; V. Mandatory Testing; VI. Quality Gates; VII. Spec-Driven Development;
+  VIII. Version Control; IX. Required Documentation; Additional Constraints; Development Workflow
+- Removed sections: placeholder sections and principles from the template
+- Follow-up TODOs: none
+- Ratification date resolved from Git history: 2026-12-09
+-->
+
+# CurrencyFlow Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Архитектура и качество кода
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Реализация CurrencyFlow ОБЯЗАНА соблюдать все пять принципов SOLID, разделять ответственности,
+использовать Dependency Injection, слабую связанность и подходящие абстракции с полной типизацией.
+Бизнес-логика конвертации, получения курсов и кэширования ДОЛЖНА быть полностью независима от графического
+интерфейса. Дублирование кода и неоправданное усложнение архитектуры ЗАПРЕЩЕНЫ.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Качество пользовательского интерфейса
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Desktop-интерфейс ОБЯЗАН иметь современный профессиональный дизайн коммерческого финансового приложения.
+Вся реализация ДОЛЖНА использовать единую дизайн-систему, согласованную цветовую палитру, качественную
+типографику, визуальную иерархию, продуманные отступы, скруглённые компоненты и интерактивные состояния.
+Стандартное неоформленное окно приложения ЗАПРЕЩЕНО. На этапе реализации ДОЛЖНЫ применяться специализированные
+UI/UX Agent Skills.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Надёжность
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Приложение ОБЯЗАНО корректно обрабатывать отсутствие сети, некорректный ввод, повреждённые или пустые ответы
+источника данных, отсутствие актуального курса и повреждение локального кэша. Пользователь ДОЛЖЕН получать
+понятный и безопасный для действий результат вместо сбоя или незавершённой операции. Сетевые и иные длительные
+операции НЕ ДОЛЖНЫ блокировать графический интерфейс.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Точность денежных вычислений
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Все денежные операции ОБЯЗАНЫ выполняться без ошибок, связанных с числами с плавающей точкой.
+Реализация ДОЛЖНА учитывать номиналы валют и корректно выполнять прямую, обратную и перекрёстную конвертацию.
+Результаты ДОЛЖНЫ сохранять требуемую точность и округление согласно утверждённой спецификации валют.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Обязательное тестирование
+
+Проект ОБЯЗАН иметь воспроизводимые unit-тесты, интеграционные тесты, автоматизированные тесты графического
+интерфейса и мутационное тестирование. Тесты ДОЛЖНЫ быть независимыми от доступности внешнего API и покрывать
+положительные, отрицательные и граничные сценарии.
+
+### VI. Критерии качества
+
+Все автоматизированные тесты ОБЯЗАНЫ успешно проходить до принятия изменения. Покрытие строк бизнес-логики
+ДОЛЖНО составлять не менее 90%, покрытие ветвлений — не менее 85%, а Mutation Score — не менее 80%.
+Статический анализ ДОЛЖЕН завершаться без ошибок. Результаты всех проверок ДОЛЖНЫ подтверждаться фактическим
+запуском соответствующих инструментов и фиксироваться в отчёте.
+
+### VII. Spec-Driven Development
+
+Все функциональные и технические решения ДОЛЖНЫ соответствовать утверждённым markdown-спецификациям.
+Реализация КАТЕГОРИЧЕСКИ НЕ МОЖЕТ начинаться до завершения подготовки спецификаций и проверки их согласованности
+между требованиями, планом и задачами.
+
+### VIII. Контроль версий
+
+Спецификации, реализация, тестирование и отчёт ОБЯЗАНЫ разрабатываться в отдельных Git-ветках.
+Коммиты ДОЛЖНЫ отражать последовательность разработки. Слияние в основную ветку РАЗРЕШЕНО только через Pull Request
+после прохождения требуемых проверок.
+
+### IX. Документирование
+
+Все обнаруженные ошибки агента, расхождения со спецификацией, ручные исправления и результаты тестирования
+ДОЛЖНЫ фиксироваться в `REPORT.md`. Записи ДОЛЖНЫ позволять восстановить причину отклонения, принятые меры
+и итоговую проверку.
+
+## Additional Constraints
+
+- Источником официальных курсов ДОЛЖЕН быть Национальный банк Молдовы с явным указанием даты курса и состояния
+  актуальности.
+- Повреждённый или неполный локальный кэш НЕ ДОЛЖЕН приводить к ошибочному расчёту или публикации устаревшего
+  курса как актуального.
+- Архитектура ДОЛЖНА сохранять возможность замены источника курсов, хранилища кэша и UI-технологии через
+  абстракции и Dependency Injection.
+
+## Development Workflow
+
+- Изменения начинаются с утверждённых спецификаций и проверенного плана реализации.
+- Перед реализацией ДОЛЖНЫ быть определены тестовые сценарии и quality gates для затрагиваемой области.
+- Компоненты проверяются unit-тестами, межкомпонентные сценарии — интеграционными тестами, пользовательские сценарии —
+  автоматизированными тестами UI.
+- Каждый Pull Request ДОЛЖЕН документировать проверку конституции и приложенные фактические результаты тестирования.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Настоящая конституция имеет приоритет над неявными практиками проекта и обычными шаблонами реализации.
+Каждое изменение ДОЛЖНО проходить документированное предложение и согласование в Pull Request с обновлением
+Sync Impact Report и списка затронутых принципов.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- MAJOR: обратная несовместимая смена или удаление принципа, обязательства или governance-роли.
+- MINOR: добавление принципа или раздела либо материальное расширение обязательств.
+- PATCH: уточнение формулировки, исправление опечатки или несемантическое изменение.
+
+Комплаенс-проверка ОБЯЗАНА выполняться перед слиянием и при существенных изменениях архитектуры, UI, валютной логики
+или тестовой инфраструктуры. Нарушение любого обязательного principle или quality gate ДОЛЖНО быть заблокировано
+до устранения или явно задокументировано как утверждённое исключение в отчёте.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
