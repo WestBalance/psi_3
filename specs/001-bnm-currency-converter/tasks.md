@@ -138,11 +138,12 @@ for infrastructure implementations.
 
 **Purpose**: Integrate BNM HTTP/XML data and persistent cache.
 
-- [ ] T024 [P] [US3] Implement requests client with 3-second connect timeout,
+- [x] T024 [P] [US3] Implement requests client with 3-second connect timeout,
   5-second read timeout and 30-second operation budget for the BNM XML endpoint contract
   in `src/infrastructure/bnm_http_client.py`; dependencies: T016, T023;
   contract citation: `contracts/bnm-rates.md Endpoint and Request behavior`;
-  completion: request date format and timeout are correct and network failures are typed.
+  completion: request date format and typed failures are correct; configured connect/read timeout
+  components stay within the remaining operation budget.
 - [ ] T025 [P] [US3] Implement ElementTree parsing and validation for code, `Nominal`, `Value`
   and publication date in `src/infrastructure/bnm_xml_parser.py`;
   dependencies: T016, T024; contract citation:
@@ -230,13 +231,18 @@ for infrastructure implementations.
   `src/presentation/styles/app.qss` and `src/presentation/resources/icons/`;
   dependencies: T008-T010, T044; traceability: FR-028-FR-029, FR-034-FR-035;
   completion: design tokens drive all core components.
-- [ ] T046 [US2] Implement swap-direction behavior preserving valid amount and recalculating
-  in `src/presentation/main_window.py`;   dependencies: T041-T044;
-  traceability: FR-007, US2 acceptance 3; completion: source/target swap produces correct pair.
-- [ ] T047 [US4] Implement disabled conversion state and inline validation feedback in
+- [x] T046 [US2] Implement swap-direction behavior preserving the amount, invalidating any
+  previous result, and waiting for explicit conversion in
+  `src/presentation/view_models/converter_view_model.py` and
+  `src/presentation/main_window.py`; dependencies: T041-T044;
+  traceability: FR-007, US2 acceptance 3; completion: source/target swap preserves the amount
+  and correct pair, clears the previous result, and waits for the explicit Convert action.
+- [x] T047 [US4] Implement disabled conversion state and inline validation feedback in
+  `src/presentation/view_models/converter_view_model.py`,
   `src/presentation/main_window.py` and widgets; dependencies: T017, T041;
-  traceability: FR-003-FR-004, US4 acceptance 1; completion:
-  every invalid amount leaves Convert disabled and explains the issue.
+  traceability: FR-001-FR-004, FR-007, US1 acceptance 1, US4 acceptance 1; completion:
+  invalid amounts keep Convert disabled, parameter changes update validation and availability
+  without calculating, and any prior result is cleared until explicit conversion.
 - [ ] T048 [US3] Implement stale/current cache confirmation and date/source presentation in
   `src/presentation/main_window.py`; dependencies: T033, T043;
   traceability: FR-010, FR-019-FR-021, US3; completion:

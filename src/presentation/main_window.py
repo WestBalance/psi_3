@@ -233,7 +233,6 @@ class MainWindow(QMainWindow):
 
     def _connect_signals(self) -> None:
         self._amount_input.amount_changed.connect(self._vm.set_amount)
-        self._amount_input.submit_requested.connect(self._on_convert_clicked)
 
         self._source_selector.currency_changed.connect(self._vm.set_source_currency)
         self._target_selector.currency_changed.connect(self._vm.set_target_currency)
@@ -247,6 +246,7 @@ class MainWindow(QMainWindow):
         self._vm.selection_changed.connect(self._on_selection_changed)
         self._vm.validation_changed.connect(self._on_validation_changed)
         self._vm.conversion_changed.connect(self._on_conversion_changed)
+        self._vm.conversion_invalidated.connect(self._on_conversion_invalidated)
         self._vm.source_state_changed.connect(self._on_source_state_changed)
         self._vm.loading_changed.connect(self._on_loading_changed)
         self._vm.can_convert_changed.connect(self._convert_button.setEnabled)
@@ -298,6 +298,11 @@ class MainWindow(QMainWindow):
             if not self._vm.has_active_rates:
                 self._rate_equation_label.setText("Курс не загружен")
                 self._rate_meta_label.setText("Источник: Национальный банк Молдовы")
+            else:
+                self._rate_equation_label.setText("Расчёт недоступен")
+                self._rate_meta_label.setText(
+                    "Дата курса будет показана после расчёта · Источник: Национальный банк Молдовы"
+                )
             return
 
         copy_text = (
@@ -316,6 +321,24 @@ class MainWindow(QMainWindow):
             self._rate_meta_label.setText(
                 f"Дата курса: {pub_str} ({freshness_note}) · Источник: {outcome.source_name}"
             )
+
+    @Slot()
+    def _on_conversion_invalidated(self) -> None:
+        self._result_display.set_result(None)
+        if not self._vm.has_active_rates:
+            self._rate_equation_label.setText("Курс не загружен")
+            self._rate_meta_label.setText("Источник: Национальный банк Молдовы")
+            return
+
+        prompt = (
+            "Нажмите «Конвертировать» для расчёта"
+            if self._convert_button.isEnabled()
+            else "Проверьте сумму и выбранные валюты"
+        )
+        self._rate_equation_label.setText(prompt)
+        self._rate_meta_label.setText(
+            "Дата курса будет показана после расчёта · Источник: Национальный банк Молдовы"
+        )
 
     @Slot(bool)
     def _on_loading_changed(self, loading: bool) -> None:

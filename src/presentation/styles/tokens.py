@@ -141,7 +141,7 @@ class ComponentTokens:
     window_min_width: int = 480
     window_min_height: int = 600
     window_default_width: int = 640
-    window_default_height: int = 720
+    window_default_height: int = 640
     content_max_width: int = 720
 
     card_bg: str = SEMANTICS.bg_surface

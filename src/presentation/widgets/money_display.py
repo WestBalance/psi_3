@@ -22,7 +22,6 @@ class AmountInputWidget(QWidget):
     """Oversized numeric input field paired with inline validation feedback."""
 
     amount_changed = Signal(str)
-    submit_requested = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -37,7 +36,6 @@ class AmountInputWidget(QWidget):
         self._input.setAccessibleName("Сумма для конвертации")
         self._input.setProperty("invalid", False)
         self._input.textChanged.connect(self._on_text_changed)
-        self._input.returnPressed.connect(self.submit_requested)
         layout.addWidget(self._input)
 
         self._error_label = QLabel(self)

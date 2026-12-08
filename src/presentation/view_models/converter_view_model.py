@@ -22,6 +22,7 @@ class ConverterViewModel(QObject):
     currencies_changed = Signal(list)
     selection_changed = Signal(str, str)
     conversion_changed = Signal(object)
+    conversion_invalidated = Signal()
     validation_changed = Signal(object)
     source_state_changed = Signal(object)
     loading_changed = Signal(bool)
@@ -143,8 +144,8 @@ class ConverterViewModel(QObject):
 
         self.source_state_changed.emit(outcome)
         self._recompute_can_convert()
-        if self._snapshot is not None and self.validate_current_amount() is None:
-            self.convert()
+        if outcome.snapshot is not None:
+            self.conversion_invalidated.emit()
 
     def confirm_pending_cache(self) -> None:
         """Explicitly activate offline cached rates after user confirmation."""
@@ -154,45 +155,42 @@ class ConverterViewModel(QObject):
         self.apply_refresh_outcome(outcome)
 
     def set_amount(self, raw_amount: str) -> None:
-        """Update entered amount string, validate immediately, and update result."""
+        """Update and validate the amount without calculating a conversion."""
         self._raw_amount = raw_amount
         error = self.validate_current_amount()
         self.validation_changed.emit(error)
         self._recompute_can_convert()
-        if error is None and self._snapshot is not None:
-            self.convert()
-        else:
-            self.conversion_changed.emit(ConversionOutcomeDTO(is_valid=False, error_message=error))
+        self.conversion_invalidated.emit()
 
     def set_source_currency(self, code: str) -> None:
-        """Select source currency code and recalculate if input is valid."""
+        """Select the source currency without calculating a conversion."""
         normalized = code.strip().upper()
         if normalized == self._source_code:
             return
         self._source_code = normalized
         self.selection_changed.emit(self._source_code, self._target_code)
+        self.validation_changed.emit(self.validate_current_amount())
         self._recompute_can_convert()
-        if self._snapshot is not None and self.validate_current_amount() is None:
-            self.convert()
+        self.conversion_invalidated.emit()
 
     def set_target_currency(self, code: str) -> None:
-        """Select target currency code and recalculate if input is valid."""
+        """Select the target currency without calculating a conversion."""
         normalized = code.strip().upper()
         if normalized == self._target_code:
             return
         self._target_code = normalized
         self.selection_changed.emit(self._source_code, self._target_code)
+        self.validation_changed.emit(self.validate_current_amount())
         self._recompute_can_convert()
-        if self._snapshot is not None and self.validate_current_amount() is None:
-            self.convert()
+        self.conversion_invalidated.emit()
 
     def swap_currencies(self) -> None:
-        """Swap source and target currencies while preserving valid amount and recalculating."""
+        """Swap currencies while preserving the amount and waiting for explicit conversion."""
         self._source_code, self._target_code = self._target_code, self._source_code
         self.selection_changed.emit(self._source_code, self._target_code)
+        self.validation_changed.emit(self.validate_current_amount())
         self._recompute_can_convert()
-        if self._snapshot is not None and self.validate_current_amount() is None:
-            self.convert()
+        self.conversion_invalidated.emit()
 
     def convert(self) -> ConversionOutcomeDTO:
         """Execute conversion use case and notify observers."""

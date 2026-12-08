@@ -34,9 +34,11 @@ class BnmHttpClient:
         connect_timeout = CONNECT_TIMEOUT_SECONDS
         read_timeout = READ_TIMEOUT_SECONDS
         if timeout_seconds is not None:
-            bounded = max(0.1, float(timeout_seconds))
-            connect_timeout = min(connect_timeout, bounded)
-            read_timeout = min(read_timeout, bounded)
+            bounded = float(timeout_seconds)
+            if bounded <= 0:
+                raise NetworkUnavailableError("No time remains in the BNM request budget.")
+            connect_timeout = min(connect_timeout, bounded / 2)
+            read_timeout = min(read_timeout, bounded - connect_timeout)
 
         try:
             response = self._session.get(
