@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="20" viewBox="0 0 28 20">
+  <defs><clipPath id="c-eu"><rect x="0" y="0" width="28" height="20" rx="3.5"/></clipPath></defs>
+  <g clip-path="url(#c-eu)">
+    <rect x="0" y="0" width="28" height="20" fill="#003399"/>
+    <circle cx="14" cy="4.2" r="0.85" fill="#FFCC00"/>
+    <circle cx="16.9" cy="5.0" r="0.85" fill="#FFCC00"/>
+    <circle cx="19.0" cy="7.1" r="0.85" fill="#FFCC00"/>
+    <circle cx="19.8" cy="10.0" r="0.85" fill="#FFCC00"/>
+    <circle cx="19.0" cy="12.9" r="0.85" fill="#FFCC00"/>
+    <circle cx="16.9" cy="15.0" r="0.85" fill="#FFCC00"/>
+    <circle cx="14" cy="15.8" r="0.85" fill="#FFCC00"/>
+    <circle cx="11.1" cy="15.0" r="0.85" fill="#FFCC00"/>
+    <circle cx="9.0" cy="12.9" r="0.85" fill="#FFCC00"/>
+    <circle cx="8.2" cy="10.0" r="0.85" fill="#FFCC00"/>
+    <circle cx="9.0" cy="7.1" r="0.85" fill="#FFCC00"/>
+    <circle cx="11.1" cy="5.0" r="0.85" fill="#FFCC00"/>
+  </g>
+  <rect x="0.4" y="0.4" width="27.2" height="19.2" rx="3.3" fill="none" stroke="#334155" stroke-width="0.8"/>
+</svg>
