@@ -1,0 +1,1 @@
+"""CurrencyFlow automated test package."""

@@ -117,6 +117,8 @@ class BnmXmlParser:
         code = raw_code.strip().upper()
         if not code.isalpha() or len(code) < 3:
             raise InvalidSourceResponseError(f"Invalid <CharCode> value: {raw_code!r}")
+        if code == MDL_CODE:
+            raise InvalidSourceResponseError("Unexpected MDL entry in foreign XML list.")
 
         if raw_nominal is None or raw_value is None:
             raise InvalidSourceResponseError(f"Currency {code} missing <Nominal> or <Value>.")
